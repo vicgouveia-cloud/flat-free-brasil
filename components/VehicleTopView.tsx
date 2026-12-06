@@ -1,7 +1,7 @@
 'use client'
 
 import type { Tire, Vehicle } from '@/lib/types'
-import { getVehicleLayout, VEHICLE_LAYOUT_LABELS } from '@/lib/vehicle-layout'
+import { getVehicleLayout, getVehicleSlotLabel, VEHICLE_LAYOUT_LABELS } from '@/lib/vehicle-layout'
 
 export interface VehicleMountedTire {
   slotId: string
@@ -11,11 +11,13 @@ export interface VehicleMountedTire {
 
 function TireSlot({
   label,
+  accessibleLabel,
   mounted,
   selected,
   onSelect,
 }: {
   label: string
+  accessibleLabel: string
   mounted?: VehicleMountedTire
   selected?: boolean
   onSelect?: () => void
@@ -27,9 +29,11 @@ function TireSlot({
   const content = (
     <div
       title={title}
+      role={mounted || !onSelect ? 'img' : undefined}
+      aria-label={mounted || !onSelect ? `${accessibleLabel}: ${mounted ? mounted.tire.identificacaoInterna + (mounted.hasFlatFree ? ' com Flat Free' : ' sem aplicação Flat Free') : 'posição livre'}` : undefined}
       style={{
-        width: mounted ? '44px' : '30px',
-        minHeight: '58px',
+        width: '44px',
+        minHeight: '64px',
         padding: '0.25rem 0.15rem',
         borderRadius: '8px',
         border: selected
@@ -38,7 +42,7 @@ function TireSlot({
           ? mounted.hasFlatFree
             ? '2px solid var(--color-safety-orange)'
             : '2px solid var(--text-secondary)'
-          : '2px dashed var(--border-color)',
+          : '2px dashed var(--text-secondary)',
         background: mounted
           ? mounted.hasFlatFree
             ? 'rgba(255,92,0,0.10)'
@@ -49,15 +53,15 @@ function TireSlot({
         alignItems: 'center',
         justifyContent: 'center',
         gap: '0.1rem',
-        fontSize: '0.55rem',
+        fontSize: '0.68rem',
         fontWeight: 800,
-        color: mounted?.hasFlatFree ? 'var(--color-safety-orange)' : 'var(--text-muted)',
+        color: mounted?.hasFlatFree ? 'var(--color-safety-orange)' : 'var(--text-secondary)',
         textAlign: 'center',
       }}
     >
       <span>{mounted ? mounted.tire.identificacaoInterna : label}</span>
       {mounted && (
-        <span style={{ fontSize: '0.48rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+        <span style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
           {label}
         </span>
       )}
@@ -70,7 +74,7 @@ function TireSlot({
     <button
       type="button"
       onClick={onSelect}
-      aria-label={`Selecionar posição ${label}`}
+      aria-label={`Selecionar posição ${accessibleLabel} (${label})`}
       style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer' }}
     >
       {content}
@@ -109,12 +113,12 @@ export default function VehicleTopView({
       >
         <div>
           <strong>{VEHICLE_LAYOUT_LABELS[layout.type]}</strong>
-          <span style={{ marginLeft: '0.5rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
+          <span style={{ marginLeft: '0.5rem', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>
             {layout.axleCount} {layout.axleCount === 1 ? 'eixo' : 'eixos'}
           </span>
         </div>
-        <span style={{ color: 'var(--text-muted)', fontSize: '0.72rem' }}>
-          Vista superior • montagem em {referenceDate || 'hoje'}
+        <span style={{ color: 'var(--text-secondary)', fontSize: '0.72rem' }}>
+          Vista superior • montagem em {referenceDate ? referenceDate.split('-').reverse().join('/') : 'hoje'}
         </span>
       </div>
 
@@ -137,16 +141,17 @@ export default function VehicleTopView({
           Sem aplicação na data exibida
         </span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-          <span style={{ width: '12px', height: '12px', borderRadius: '3px', border: '2px dashed var(--border-color)' }} />
+          <span style={{ width: '12px', height: '12px', borderRadius: '3px', border: '2px dashed var(--text-secondary)' }} />
           Posição livre
         </span>
       </div>
 
       <div
+        className="vehicle-drawing"
         style={{
           maxWidth: '560px',
           margin: '0 auto',
-          padding: '1rem 1.5rem 1.5rem',
+          padding: '1rem .5rem 1.5rem',
           borderRadius: '16px',
           border: '1px solid var(--border-color)',
           background: 'var(--bg-primary)',
@@ -163,7 +168,7 @@ export default function VehicleTopView({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: 'var(--text-muted)',
+            color: 'var(--text-secondary)',
             fontSize: '0.7rem',
             fontWeight: 700,
             textTransform: 'uppercase',
@@ -183,9 +188,9 @@ export default function VehicleTopView({
                 <div
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '1fr minmax(90px, 1.4fr) 1fr',
+                    gridTemplateColumns: 'minmax(93px, 1fr) minmax(20px, 1fr) minmax(93px, 1fr)',
                     alignItems: 'center',
-                    gap: '0.75rem',
+                    gap: '0.35rem',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '5px' }}>
@@ -193,6 +198,7 @@ export default function VehicleTopView({
                       <TireSlot
                         key={slot.id}
                         label={slot.id}
+                        accessibleLabel={getVehicleSlotLabel(slot)}
                         mounted={mountedBySlot.get(slot.id)}
                         selected={selectedSlotId === slot.id}
                         onSelect={mountedBySlot.has(slot.id) ? undefined : () => onSelectFreeSlot?.(slot.id)}
@@ -208,7 +214,7 @@ export default function VehicleTopView({
                         left: 0,
                         right: 0,
                         height: '2px',
-                        background: 'var(--text-muted)',
+                        background: 'var(--text-secondary)',
                       }}
                     />
                     <span
@@ -221,7 +227,7 @@ export default function VehicleTopView({
                         padding: '0 0.4rem',
                         fontSize: '0.62rem',
                         fontWeight: 700,
-                        color: 'var(--text-muted)',
+                        color: 'var(--text-secondary)',
                       }}
                     >
                       E{axle.axle}
@@ -233,6 +239,7 @@ export default function VehicleTopView({
                       <TireSlot
                         key={slot.id}
                         label={slot.id}
+                        accessibleLabel={getVehicleSlotLabel(slot)}
                         mounted={mountedBySlot.get(slot.id)}
                         selected={selectedSlotId === slot.id}
                         onSelect={mountedBySlot.has(slot.id) ? undefined : () => onSelectFreeSlot?.(slot.id)}
@@ -246,8 +253,8 @@ export default function VehicleTopView({
         </div>
       </div>
 
-      <p style={{ marginTop: '0.85rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>
-        A montagem é derivada do histórico de posições. Clique em uma posição livre para montar ou remanejar um pneu. O destaque Flat Free considera somente a aplicação válida no ciclo do pneu na data exibida.
+      <p style={{ marginTop: '0.85rem', color: 'var(--text-secondary)', fontSize: '0.75rem' }}>
+        E indica o eixo; L é o lado esquerdo e R o direito, no sentido de marcha. Em rodagem dupla, I indica o pneu interno e O o externo. Clique em uma posição livre para montar ou remanejar. O destaque Flat Free considera a aplicação válida no ciclo e na data exibida.
       </p>
     </div>
   )

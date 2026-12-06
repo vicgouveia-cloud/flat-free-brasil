@@ -969,3 +969,19 @@ html { scroll-padding-top:110px; }
 @media(max-width:900px) { .public-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .public-footer-grid { grid-template-columns:minmax(0,1fr); } .brand-wordmark { font-size:1.25rem; } .home-nav-inner { min-height:76px; gap:.25rem; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; animation:none!important; } }
+
+/* Lote 6: a navegação não empurra a operação para fora da primeira tela. */
+.app-menu-toggle { display:none; }
+.app-main { min-width:0; }
+.app-sidebar > div:first-child { margin-bottom:.5rem; }
+.vehicle-drawing { overflow-x:auto; }
+@media(max-width:900px) {
+ .app-layout { flex-direction:column; }
+ .app-sidebar { width:100%; padding:1rem; border-right:0; border-bottom:1px solid var(--border-color); }
+ .app-sidebar > div:first-child { padding:0!important; border:0!important; }
+ .app-menu-toggle { display:flex; width:100%; margin-top:1rem; }
+ .app-navigation { display:none; }
+ .app-navigation.is-open { display:block; max-height:60dvh; overflow-y:auto; margin-top:.75rem; }
+ .app-main { padding:1rem; width:100%; }
+ .demo-banner { font-size:.72rem; letter-spacing:0; }
+}

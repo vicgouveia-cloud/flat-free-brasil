@@ -279,7 +279,7 @@ export default function VeiculosPage() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
         <div>
           <h1 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '0.25rem' }}>Veículos</h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Cadastro e gestão de veículos da frota.</p>
@@ -290,11 +290,12 @@ export default function VeiculosPage() {
       {showForm && (
         <div className="card" style={{ marginBottom: '1.5rem' }}>
           <h3 style={{ fontWeight: 700, marginBottom: '1.25rem' }}>{editing ? 'Editar Veículo' : 'Novo Veículo'}</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1rem' }}>
             {VEHICLE_TEXT_FIELDS.map(([field, label]) => (
               <div key={field} className="form-group">
-                <label className="form-label">{label}</label>
+                <label className="form-label" htmlFor={`vehicle-${field}`}>{label}</label>
                 <input
+                  id={`vehicle-${field}`}
                   type="text"
                   className="form-control"
                   value={form[field] ?? ''}
@@ -305,7 +306,7 @@ export default function VeiculosPage() {
               </div>
             ))}
             <div className="form-group">
-              <label className="form-label">Quantidade de eixos *</label>
+              <label className="form-label" htmlFor="vehicle-axles">Quantidade de eixos *</label>
               <input
                 type="number"
                 min={1}
@@ -313,7 +314,8 @@ export default function VeiculosPage() {
                 step={1}
                 required
                 className="form-control"
-                value={form.axleCount ?? ''}
+                id="vehicle-axles"
+                  value={form.axleCount ?? ''}
                 onChange={e =>
                   setForm(p => ({
                     ...p,
@@ -326,11 +328,12 @@ export default function VeiculosPage() {
               </span>
             </div>
             <div className="form-group">
-              <label className="form-label">Tipo de layout *</label>
+              <label className="form-label" htmlFor="vehicle-layout">Tipo de layout *</label>
               <select
                 className="form-control"
                 required
-                value={form.layoutType || 'other'}
+                id="vehicle-layout"
+                  value={form.layoutType || 'other'}
                 onChange={e => setForm(p => ({ ...p, layoutType: e.target.value as VehicleLayoutType }))}
               >
                 {(Object.entries(VEHICLE_LAYOUT_LABELS) as [VehicleLayoutType, string][]).map(([value, label]) => (
@@ -339,11 +342,12 @@ export default function VeiculosPage() {
               </select>
             </div>
             <div className="form-group">
-              <label className="form-label">Unidade *</label>
+              <label className="form-label" htmlFor="vehicle-unit">Unidade *</label>
               <select
                 className="form-control"
                 required
-                value={form.unitId || ''}
+                id="vehicle-unit"
+                  value={form.unitId || ''}
                 onChange={e => setForm(p => ({ ...p, unitId: e.target.value }))}
               >
                 <option value="">Selecionar unidade</option>
@@ -353,8 +357,9 @@ export default function VeiculosPage() {
               </select>
             </div>
             <div className="form-group">
-              <label className="form-label">Status</label>
-              <select className="form-control" value={form.status} onChange={e => setForm(p => ({ ...p, status: e.target.value as VehicleStatus }))}>
+              <label className="form-label" htmlFor="vehicle-status">Status</label>
+              <select className="form-control" id="vehicle-status"
+                  value={form.status} onChange={e => setForm(p => ({ ...p, status: e.target.value as VehicleStatus }))}>
                 <option value="ativo">Ativo</option>
                 <option value="inativo">Inativo</option>
                 <option value="em_manutencao">Em Manutenção</option>
@@ -362,7 +367,7 @@ export default function VeiculosPage() {
             </div>
             <div className="form-group" style={{ gridColumn: '1 / -1' }}>
               <label className="form-label">Rodagem por eixo</label>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))', gap: '0.75rem' }}>
                 {formLayout.axles.map((axle, index) => (
                   <div key={axle.axle}>
                     <label className="form-label" style={{ fontSize: '0.72rem' }}>Eixo {axle.axle}</label>
@@ -438,11 +443,12 @@ export default function VeiculosPage() {
             }}
           >
             <div className="form-group" style={{ marginBottom: 0, minWidth: '220px' }}>
-              <label className="form-label">Visualizar montagem em</label>
+              <label className="form-label" htmlFor="vehicle-view-date">Visualizar montagem em</label>
               <input
                 type="date"
                 className="form-control"
-                value={viewDate}
+                id="vehicle-view-date"
+                  value={viewDate}
                 max={new Date().toISOString().split('T')[0]}
                 onChange={e => handleViewDateChange(e.target.value)}
               />
@@ -504,15 +510,16 @@ export default function VeiculosPage() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
                   gap: '0.75rem',
                 }}
               >
                 <div className="form-group" style={{ marginBottom: 0 }}>
-                  <label className="form-label">Pneu *</label>
+                  <label className="form-label" htmlFor="vehicle-mount-tire">Pneu *</label>
                   <select
                     className="form-control"
-                    value={mountTireId}
+                    id="vehicle-mount-tire"
+                  value={mountTireId}
                     onChange={e => {
                       setMountTireId(e.target.value)
                       setMountError('')
@@ -529,12 +536,13 @@ export default function VeiculosPage() {
                   </select>
                 </div>
                 <div className="form-group" style={{ marginBottom: 0 }}>
-                  <label className="form-label">Data da montagem *</label>
+                  <label className="form-label" htmlFor="vehicle-mount-date">Data da montagem *</label>
                   <input
                     type="date"
                     className="form-control"
                     max={new Date().toISOString().split('T')[0]}
-                    value={mountDate}
+                    id="vehicle-mount-date"
+                  value={mountDate}
                     onChange={e => {
                       setMountDate(e.target.value)
                       setMountError('')
@@ -596,8 +604,8 @@ export default function VeiculosPage() {
                   >
                     <i className="fas fa-diagram-project" /> Desenho
                   </button>
-                  <button onClick={() => openEdit(v)} className="btn btn-outline btn-sm"><i className="fas fa-pen" /></button>
-                  {v.status !== 'inativo' && <button onClick={() => handleDeactivate(v.id)} className="btn btn-sm" style={{ background: 'rgba(239,68,68,0.1)', color: '#dc2626', border: 'none' }}><i className="fas fa-ban" /></button>}
+                  <button aria-label={`Editar veículo ${v.identificacaoInterna}`} onClick={() => openEdit(v)} className="btn btn-outline btn-sm"><i className="fas fa-pen" /></button>
+                  {v.status !== 'inativo' && <button aria-label={`Desativar veículo ${v.identificacaoInterna}`} onClick={() => handleDeactivate(v.id)} className="btn btn-sm" style={{ background: 'rgba(239,68,68,0.1)', color: '#dc2626', border: 'none' }}><i className="fas fa-ban" /></button>}
                 </td>
               </tr>
             ))}
