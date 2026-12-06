@@ -54,7 +54,7 @@ export default function MeuVeiculoPage() {
               </p>
               <div className="home-product-hero-actions">
                 <Link href="/solicitar?perfil=particular&interesse=onde-aplicar" className="btn btn-primary btn-lg">
-                  Onde comprar ou aplicar <i className="fas fa-arrow-right" aria-hidden="true" />
+                  Consultar atendimento na minha região <i className="fas fa-arrow-right" aria-hidden="true" />
                 </Link>
                 <Link href="/calculadora" className="btn btn-secondary btn-lg">
                   <i className="fas fa-calculator" aria-hidden="true" /> Calcular aplicação

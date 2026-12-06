@@ -115,7 +115,7 @@ function SolicitarForm() {
   const serviceContext =
     form.perfil === 'particular'
       ? {
-          title: 'Onde comprar ou aplicar Flat Free',
+          title: 'Consultar atendimento na minha região',
           description: 'Informe seus dados, cidade e, se possível, a medida dos pneus. A equipe poderá orientar sobre revenda ou aplicação na sua região.',
           submit: 'Solicitar orientação de atendimento',
         }
@@ -146,6 +146,9 @@ function SolicitarForm() {
 
   function updateForm(field: string, value: string) {
     setForm(prev => ({ ...prev, [field]: value }))
+    if (field === 'perfil') {
+      setInterest(value === 'particular' ? 'onde-aplicar' : value === 'parceiro' ? 'parceria' : 'produto')
+    }
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -185,6 +188,8 @@ function SolicitarForm() {
     const initialStatus: Order['status'] = itensPendentes.length > 0 ? 'pendente_dosagem' : 'solicitado'
     const today = new Date().toISOString().split('T')[0]
 
+    const contactName = form.perfil === 'particular' ? form.nomeResponsavel : form.nomeEmpresa
+
     const order: Order = {
       id: uuid(),
       companyId: 'manual',
@@ -196,9 +201,9 @@ function SolicitarForm() {
       cidade: form.cidade,
       estado: form.estado,
       cep: form.cep,
-      nomeEmpresa: form.nomeEmpresa,
-      razaoSocial: form.razaoSocial || undefined,
-      cnpj: form.cnpj || undefined,
+      nomeEmpresa: contactName,
+      razaoSocial: form.perfil !== 'particular' ? form.razaoSocial || undefined : undefined,
+      cnpj: form.perfil !== 'particular' ? form.cnpj || undefined : undefined,
       nomeResponsavel: form.nomeResponsavel,
       email: form.email,
       telefone: form.telefone,
@@ -217,9 +222,9 @@ function SolicitarForm() {
           website,
           Perfil: form.perfil === 'frota' ? 'Empresa / frota' : form.perfil === 'particular' ? 'Veículo particular' : 'Instalador / revendedor',
           Interesse_inicial: interest === 'produto' ? 'Produto / teste na frota' : interest === 'gestao' ? 'Acesso à gestão de pneus' : interest === 'onde-aplicar' ? 'Onde comprar / aplicar no veículo' : interest === 'parceria' ? 'Compra para aplicar / revender' : 'Atendimento geral',
-          Nome_ou_empresa: form.nomeEmpresa,
-          Razao_social: form.razaoSocial || 'Não informado',
-          CNPJ: form.cnpj || 'Não informado',
+          Nome_ou_empresa: contactName,
+          Razao_social: form.perfil !== 'particular' ? form.razaoSocial || 'Não informado' : 'Não se aplica',
+          CNPJ: form.perfil !== 'particular' ? form.cnpj || 'Não informado' : 'Não se aplica',
           Responsavel: form.nomeResponsavel,
           Email: form.email,
           Telefone: form.telefone,
@@ -292,30 +297,27 @@ function SolicitarForm() {
         <h3 style={{ fontWeight: 800, marginBottom: '0.5rem' }}>{serviceContext.title}</h3>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1rem' }}>{serviceContext.description}</p>
         <div className="form-group" style={{ marginBottom: '1.5rem' }}>
-          <label className="form-label">Perfil de atendimento *</label>
-          <select className="form-control" value={form.perfil} onChange={e => updateForm('perfil', e.target.value)}>
+          <label className="form-label" htmlFor="perfil">Perfil de atendimento *</label>
+          <select id="perfil" name="perfil" className="form-control" value={form.perfil} onChange={e => updateForm('perfil', e.target.value)}>
             <option value="frota">Empresa / frota</option>
             <option value="particular">Veículo particular</option>
             <option value="parceiro">Revenda ou aplicação</option>
           </select>
         </div>
         <h3 style={{ fontWeight: 700, marginBottom: '1.25rem' }}>{form.perfil === 'particular' ? 'Seus dados' : 'Dados de contato'}</h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1rem' }}>
           {([
-            ['nomeEmpresa', form.perfil === 'particular' ? 'Nome *' : 'Empresa / estabelecimento *', 'text', true],
             ...(form.perfil !== 'particular'
-              ? ([
-                  ['razaoSocial', 'Razão Social (opcional)', 'text', false],
-                  ['cnpj', 'CNPJ (opcional)', 'text', false],
-                ] as const)
+              ? ([['nomeEmpresa', 'Empresa / estabelecimento *', 'text', true]] as const)
               : []),
-            ['nomeResponsavel', 'Nome do Responsável *', 'text', true],
+            ['nomeResponsavel', form.perfil === 'particular' ? 'Nome *' : 'Nome do responsável *', 'text', true],
             ['email', 'E-mail *', 'email', true],
             ['telefone', 'Telefone *', 'tel', true],
           ] as const).map(([field, label, type, req]) => (
             <div key={field} className="form-group">
-              <label className="form-label">{label}</label>
-              <input type={type} className="form-control" required={req}
+              <label className="form-label" htmlFor={field}>{label}</label>
+              <input id={field} name={field} type={type} className="form-control" required={req}
+                autoComplete={field === 'nomeEmpresa' ? 'organization' : field === 'nomeResponsavel' ? 'name' : field === 'telefone' ? 'tel' : 'email'}
                 value={(form as Record<string, string>)[field]}
                 onChange={e => updateForm(field, e.target.value)} />
             </div>
@@ -326,39 +328,51 @@ function SolicitarForm() {
       <div className="card" style={{ marginBottom: '1.5rem' }}>
         <h3 style={{ fontWeight: 700, marginBottom: '0.4rem' }}>Localização</h3>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
-          {form.perfil === 'particular'
-            ? 'Informe sua cidade para buscarmos a orientação de atendimento mais adequada. Endereço e CEP são opcionais.'
-            : 'Informe a localização da empresa ou estabelecimento para orientar atendimento, fornecimento e entrega.'}
+          Informe cidade e estado para orientar o atendimento na sua região.
         </p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
-          <div className="form-group" style={{ gridColumn: '1 / -1' }}>
-            <label className="form-label">Endereço</label>
-            <input type="text" className="form-control" value={form.endereco} onChange={e => updateForm('endereco', e.target.value)} />
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1rem' }}>
+          <div className="form-group">
+            <label className="form-label" htmlFor="cidade">Cidade *</label>
+            <input id="cidade" name="cidade" autoComplete="address-level2" type="text" className="form-control" required value={form.cidade} onChange={e => updateForm('cidade', e.target.value)} />
           </div>
           <div className="form-group">
-            <label className="form-label">Cidade *</label>
-            <input type="text" className="form-control" required value={form.cidade} onChange={e => updateForm('cidade', e.target.value)} />
-          </div>
-          <div className="form-group">
-            <label className="form-label">Estado *</label>
-            <input type="text" className="form-control" required maxLength={2} value={form.estado} onChange={e => updateForm('estado', e.target.value)} />
-          </div>
-          <div className="form-group">
-            <label className="form-label">CEP</label>
-            <input type="text" className="form-control" value={form.cep} onChange={e => updateForm('cep', e.target.value)} />
+            <label className="form-label" htmlFor="estado">Estado *</label>
+            <input id="estado" name="estado" autoComplete="address-level1" type="text" className="form-control" required maxLength={2} value={form.estado} onChange={e => updateForm('estado', e.target.value)} />
           </div>
         </div>
+        <details style={{ marginTop: '1rem' }}>
+          <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Dados complementares (opcional)</summary>
+          <p style={{ color: 'var(--text-secondary)', margin: '0.75rem 0' }}>Preencha apenas se quiser adiantar informações para o atendimento.</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1rem' }}>
+            {([
+              ...(form.perfil !== 'particular'
+                ? ([['razaoSocial', 'Razão social', 'organization'], ['cnpj', 'CNPJ', 'off']] as const)
+                : []),
+              ['endereco', 'Endereço', 'street-address'],
+              ['cep', 'CEP', 'postal-code'],
+            ] as const).map(([field, label, autoComplete]) => (
+              <div key={field} className="form-group">
+                <label className="form-label" htmlFor={field}>{label}</label>
+                <input id={field} name={field} type="text" className="form-control" autoComplete={autoComplete}
+                  value={form[field]} onChange={e => updateForm(field, e.target.value)} />
+              </div>
+            ))}
+          </div>
+        </details>
       </div>
 
       <div className="card" style={{ marginBottom: '1.5rem' }}>
         <div className="form-group">
-          <label className="form-label">Observações</label>
-          <textarea className="form-control" rows={4} value={form.observacoes}
+          <label className="form-label" htmlFor="observacoes">Observações (opcional)</label>
+          <textarea id="observacoes" name="observacoes" className="form-control" rows={4} value={form.observacoes}
             onChange={e => updateForm('observacoes', e.target.value)}
             placeholder={form.perfil === 'parceiro' ? 'Conte sobre seu estabelecimento, serviços e interesse em aplicar, revender ou fazer as duas coisas...' : form.perfil === 'particular' ? 'Se quiser, informe veículo, medida dos pneus ou outra informação que ajude no atendimento...' : 'Conte um pouco sobre a frota, veículos, pneus ou objetivo do teste...'} />
         </div>
       </div>
 
+      <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginBottom: '1rem' }}>
+        Após o envio, a equipe entrará em contato pelos dados informados para orientar os próximos passos. Consulte nossa <Link href="/privacidade" style={{ textDecoration: 'underline' }}>Política de Privacidade</Link>.
+      </p>
       <button type="submit" disabled={submitting} className="btn btn-primary btn-lg" style={{ width: '100%', justifyContent: 'center', opacity: submitting ? 0.7 : 1 }}>
         <i className={submitting ? 'fas fa-spinner fa-spin' : 'fas fa-paper-plane'} /> {submitting ? 'Enviando...' : serviceContext.submit}
       </button>
@@ -374,7 +388,7 @@ export default function SolicitarPage() {
         <div className="container" style={{ maxWidth: '800px' }}>
           <div style={{ marginBottom: '2rem' }}>
             <span className="section-tag">Atendimento Flat Free</span>
-            <h1 style={{ fontSize: '2rem', fontWeight: 900, fontFamily: 'Montserrat', marginTop: '0.5rem', marginBottom: '0.5rem' }}>Informe seu perfil e siga pelo atendimento correto.</h1>
+            <h1 style={{ fontSize: '2rem', fontWeight: 900, fontFamily: 'Montserrat', marginTop: '0.5rem', marginBottom: '0.5rem' }}>Solicite atendimento</h1>
             <p style={{ color: 'var(--text-secondary)' }}>Esta etapa registra seu interesse para contato e orientação. Nenhum pagamento é processado aqui.</p>
           </div>
           <Suspense fallback={<div>Carregando...</div>}>
