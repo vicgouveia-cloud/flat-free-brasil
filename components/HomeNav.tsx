@@ -2,8 +2,18 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 
 export default function HomeNav() {
+  const pathname = usePathname()
+  const contactHref = pathname === '/meu-veiculo'
+    ? '/solicitar?perfil=particular&interesse=onde-aplicar'
+    : pathname === '/frotas'
+    ? '/solicitar?perfil=frota&interesse=produto'
+    : pathname === '/parceiros'
+    ? '/solicitar?perfil=parceiro&interesse=parceria'
+    : '/#caminhos'
+
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [theme, setTheme] = useState('light')
@@ -57,7 +67,7 @@ export default function HomeNav() {
           <Link href="/calculadora" className="btn btn-outline home-nav-secondary">
             Calcular Aplicação
           </Link>
-          <Link href="/#caminhos" className="btn btn-primary btn-sm">
+          <Link href={contactHref} onClick={() => setMenuOpen(false)} className="btn btn-primary btn-sm">
             Quero Flat Free
           </Link>
           <button className="home-nav-toggle" onClick={() => setMenuOpen(open => !open)} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen}>
