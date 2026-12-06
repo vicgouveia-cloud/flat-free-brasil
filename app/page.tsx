@@ -44,17 +44,18 @@ export default function HomePage() {
         <section id="inicio" className="home-product-hero" aria-labelledby="home-hero-title">
           <div className="container home-product-hero-grid">
             <div className="home-product-hero-copy">
-              <span className="home-product-hero-eyebrow">Flat Free Brasil · Produto para pneus</span>
-              <h1 id="home-hero-title">A proteção começa <span>no pneu.</span></h1>
+              <span className="home-product-hero-eyebrow">Flat Free Brasil · Selante preventivo</span>
+              <h1 id="home-hero-title">Selante para pneus, <span>do veículo à frota.</span></h1>
               <p className="home-product-hero-description">
-                Conheça Flat Free, o produto aplicado no interior dos pneus para proteção contra perfurações, preservação da pressão e melhor aproveitamento dos pneus em operação.
+                Flat Free atua no interior do pneu para vedar perfurações compatíveis na banda de rodagem. Consulte a indicação para seu veículo, a dosagem e o atendimento na sua região.
               </p>
               <div className="home-product-hero-actions">
-                <a href="#produto" className="btn btn-primary btn-lg">Conheça o Flat Free <i className="fas fa-arrow-right" aria-hidden="true" /></a>
+                <a href="#caminhos" className="btn btn-primary btn-lg">Encontrar atendimento <i className="fas fa-arrow-right" aria-hidden="true" /></a>
                 <a href="https://www.youtube.com/@flatfreebrasil" className="btn btn-secondary btn-lg" target="_blank" rel="noreferrer">
                   <i className="fab fa-youtube" aria-hidden="true" /> Ver demonstrações
                 </a>
               </div>
+              <nav className="hero-shortcuts" aria-label="Encontre sua solução"><Link href="/meu-veiculo">Meu veículo</Link><Link href="/frotas">Minha frota</Link><Link href="/parceiros">Revenda e aplicação</Link></nav>
             </div>
             <figure className="home-product-hero-visual">
               <Image src="/images/flat-free-product-hero.png" alt="Apresentação comercial do balde azul Flat Free com bomba e mangueira de aplicação, ao lado da identidade da marca." width={1536} height={1024} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1280px) 55vw, 660px" priority />
@@ -71,9 +72,10 @@ export default function HomePage() {
               <h2 id="home-beneficios-title" className="section-title">Proteção, pressão e maior aproveitamento do pneu.</h2>
               <p className="section-description">Aplicado no interior do pneu, Flat Free permanece disponível durante a rodagem para atuar em perfurações compatíveis e ajudar a preservar a condição de uso do pneu.</p>
             </div>
+            <p className="section-link"><Link href="/produto">Funcionamento, indicação e cuidados com o produto →</Link></p>
             <div className="grid-3">
               {[
-                { icon: 'fa-shield-halved', title: 'Proteção contra perfurações', desc: 'Atua em perfurações compatíveis na região da banda de rodagem, inclusive aberturas de até cerca de 6 mm de diâmetro.', tag: 'Proteção' },
+                { icon: 'fa-shield-halved', title: 'Proteção contra perfurações', desc: 'Atua em perfurações compatíveis na banda de rodagem. A indicação depende do pneu, do tipo de dano e das condições de uso.', tag: 'Proteção' },
                 { icon: 'fa-gauge-high', title: 'Manutenção da pressão', desc: 'Ao vedar perfurações compatíveis, Flat Free ajuda a preservar a calibragem e a condição de rodagem do pneu.', tag: 'Calibragem' },
                 { icon: 'fa-road', title: 'Maior vida útil e eficiência', desc: 'A manutenção da pressão e a distribuição interna do produto ajudam a reduzir fatores associados ao desgaste prematuro e à resistência ao rolamento.', tag: 'Durabilidade' },
               ].map(card => (
@@ -118,8 +120,8 @@ export default function HomePage() {
                 },
                 {
                   icon: 'fa-temperature-half',
-                  title: 'Testado em condições extremas',
-                  desc: 'O produto foi submetido a testes de estabilidade em temperaturas extremas.',
+                  title: 'Indicação conforme a operação',
+                  desc: 'Confirme a compatibilidade do pneu e as condições de aplicação com a equipe antes de usar.',
                 },
               ].map(item => (
                 <article key={item.title} className="card">

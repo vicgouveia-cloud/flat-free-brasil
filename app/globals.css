@@ -376,7 +376,7 @@ a {
 }
 @media (max-width:600px) {
   .home-nav-logo { width:80px; }
-  .home-product-hero-visual { order:-1; }
+  .home-product-hero-visual { order:0; max-width:440px; }
   .home-product-hero-actions { flex-direction:column; align-items:stretch; }
   .home-product-hero-actions .btn { justify-content:center; }
   .home-product-hero-description { font-size:1rem; }
@@ -910,3 +910,9 @@ a {
 .public-footer-bottom {
   color: #94a3b8 !important;
 }
+
+/* Lote 3: mensagem e ação antes da imagem em telas pequenas. */
+.hero-shortcuts { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; margin-top:1.25rem; font-size:.875rem; color:#cbd5e1; }
+.hero-shortcuts a { text-decoration:underline; text-underline-offset:4px; padding:.25rem 0; }
+.section-link { text-align:center; margin:-1rem 0 2rem; color:var(--text-primary); font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:600px) { .home-product-hero h1 { font-size:clamp(2rem,8.5vw,2.75rem); } .home-product-hero { padding:2rem 0; } .home-product-hero-eyebrow { margin-bottom:.8rem; } }
