@@ -57,6 +57,7 @@ export default function HomeNav() {
             ['/conteudo', 'Guias'], ['/parceiros', 'Revenda e aplicação'],
           ].map(([href,label]) => <Link key={href} href={href} aria-current={pathname === href || pathname.startsWith(href + '/') ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{label}</Link>)}
           <Link href="/calculadora" className="nav-mobile-only" onClick={() => setMenuOpen(false)}>Calculadora</Link>
+          <button type="button" className="home-nav-theme nav-mobile-only" onClick={toggleTheme} aria-pressed={theme === 'dark'}>Alternar tema</button>
         </nav>
 
         <div className="home-nav-actions">

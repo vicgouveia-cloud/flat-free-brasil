@@ -57,6 +57,7 @@ function TireSlot({
         fontWeight: 800,
         color: mounted?.hasFlatFree ? 'var(--color-safety-orange)' : 'var(--text-secondary)',
         textAlign: 'center',
+        overflowWrap: 'anywhere',
       }}
     >
       <span>{mounted ? mounted.tire.identificacaoInterna : label}</span>

@@ -344,8 +344,6 @@ a {
 }
 @media (max-width: 600px) {
   .home-nav-inner { padding:.75rem 1rem; }
-  .home-nav-brand span:first-child { font-size:.95rem; }
-  .home-nav-brand span:last-child { font-size:.55rem !important; letter-spacing:.06em !important; }
   .home-nav-actions { gap:.25rem; }
   .home-nav-actions .btn-primary { padding:.5rem .7rem; font-size:.75rem; }
   .home-nav-menu { left:1rem; right:1rem; }
@@ -990,3 +988,10 @@ html { scroll-padding-top:110px; }
 .guide-card h3 a:hover { text-decoration:underline; }
 .guide-card p { color:var(--text-secondary); margin-bottom:1.25rem; line-height:1.7; }
 .editorial-note { font-size:.85rem; color:var(--text-secondary); margin:1rem 0; }
+
+/* Correções verificadas em 360 px e no tema escuro. */
+.home-product-hero .reading-content p { color:#cbd5e1; }
+.home-nav-menu button.nav-mobile-only { text-align:left; color:#cbd5e1; padding:.75rem 1rem; font-size:.9rem; }
+@media(max-width:600px) { .home-nav-actions > .home-nav-theme { display:none; } .brand-wordmark { font-size:1.25rem; } .brand-subtitle { font-size:.5rem; letter-spacing:.08em; } }
+:root { --color-industrial-lime:#4d7c0f; }
+[data-theme="dark"] { --color-industrial-lime:#b6df62; }

@@ -68,7 +68,7 @@ export default function ParceirosPage() {
                 width={1536}
                 height={1024}
                 sizes="(max-width: 900px) calc(100vw - 48px), 55vw"
-                priority
+                quality={65} priority
               />
               <figcaption>
                 <span>Flat Free · produto para pneus</span>

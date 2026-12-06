@@ -1,26 +1,3 @@
-import type { Metadata } from 'next'
-
-export const metadata: Metadata = {
-  title: 'Conteúdo Flat Free',
-  description: 'Artigos e demonstrações sobre Flat Free, aplicação, pneus, pressão, desgaste e acompanhamento operacional.',
-  alternates: {
-    canonical: '/conteudo',
-  },
-  openGraph: {
-    type: 'website',
-    url: '/conteudo',
-    title: 'Conteúdo Flat Free',
-    description: 'Artigos e demonstrações sobre Flat Free, aplicação, pneus, pressão, desgaste e acompanhamento operacional.',
-    images: ['/images/flat-free-product-hero.png'],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Conteúdo Flat Free',
-    description: 'Artigos e demonstrações sobre Flat Free, aplicação, pneus, pressão, desgaste e acompanhamento operacional.',
-    images: ['/images/flat-free-product-hero.png'],
-  },
-}
-
-export default function ConteudoLayout({ children }: { children: React.ReactNode }) {
-  return children
-}
+import { publicMetadata } from '@/lib/site-metadata'
+export const metadata = publicMetadata('Guias de produto, aplicação e dosagem', 'Guias sobre selante preventivo Flat Free, preparação da aplicação, consulta de dosagem e acompanhamento dos pneus em frotas.', '/conteudo')
+export default function ConteudoLayout({ children }: { children: React.ReactNode }) { return children }

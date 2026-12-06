@@ -2,9 +2,12 @@ import Link from 'next/link'
 import HomeNav from '@/components/HomeNav'
 import PublicFooter from '@/components/PublicFooter'
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://flatfreebrasil.com.br'
+const articleData = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Por que acompanhar pneus e ocorrências na operação', mainEntityOfPage: `${siteUrl}/conteudo/acompanhar-pneus-e-ocorrencias`, dateModified: '2026-12-06', author: { '@type': 'Organization', name: 'Flat Free Brasil', url: `${siteUrl}/sobre` } }
 export default function AcompanharPneusEOcorrenciasPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleData) }} />
       <HomeNav />
       <main id="conteudo-principal" tabIndex={-1}>
         <article className="section">

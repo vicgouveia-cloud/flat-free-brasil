@@ -68,7 +68,7 @@ export default function MeuVeiculoPage() {
                 width={1536}
                 height={1024}
                 sizes="(max-width: 900px) calc(100vw - 48px), 55vw"
-                priority
+                quality={65} priority
               />
               <figcaption>
                 <span>Flat Free · 5 US gal / 18,9 L</span>

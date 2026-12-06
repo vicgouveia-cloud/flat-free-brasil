@@ -59,7 +59,7 @@ export default function HomePage() {
               <nav className="hero-shortcuts" aria-label="Encontre sua solução"><Link href="/meu-veiculo">Meu veículo</Link><Link href="/frotas">Minha frota</Link><Link href="/parceiros">Revenda e aplicação</Link></nav>
             </div>
             <figure className="home-product-hero-visual">
-              <Image src="/images/flat-free-product-hero.png" alt="Apresentação comercial do balde azul Flat Free com bomba e mangueira de aplicação, ao lado da identidade da marca." width={1536} height={1024} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1280px) 55vw, 660px" priority />
+              <Image src="/images/flat-free-product-hero.png" alt="Apresentação comercial do balde azul Flat Free com bomba e mangueira de aplicação, ao lado da identidade da marca." width={1536} height={1024} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1280px) 55vw, 660px" quality={65} priority />
               <figcaption><span>Balde azul · 5 US gal / 18,9 L</span><span>Apresentação ilustrativa com equipamento de aplicação</span></figcaption>
             </figure>
           </div>

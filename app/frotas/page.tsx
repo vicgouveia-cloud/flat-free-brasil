@@ -83,7 +83,7 @@ export default function FrotasPage() {
                 width={1200}
                 height={800}
                 sizes="(max-width: 900px) calc(100vw - 48px), 55vw"
-                priority
+                quality={65} priority
               />
               <figcaption>
                 <span>Produto + acompanhamento</span>

@@ -2,11 +2,12 @@ import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  images: { formats: ['image/avif', 'image/webp'], qualities: [65, 75] },
   // Mail middleware owns its redirect and noindex header. Reproduce the default
   // 308 redirect for every public path, keeping public canonical behavior.
   skipTrailingSlashRedirect: true,
   async headers() {
-    return [{
+    return [{ source: '/fonts/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] }, {
       source: '/mail/:path*',
       headers: [
         { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },

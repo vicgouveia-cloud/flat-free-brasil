@@ -1,0 +1,208 @@
+{
+  "pages": [
+    {
+      "path": "/produto",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/produto"
+      ],
+      "robots": null,
+      "jsonld": 0,
+      "html_bytes": 36672
+    },
+    {
+      "path": "/produto/referencias",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/produto/referencias"
+      ],
+      "robots": null,
+      "jsonld": 0,
+      "html_bytes": 31921
+    },
+    {
+      "path": "/sobre",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/sobre"
+      ],
+      "robots": null,
+      "jsonld": 0,
+      "html_bytes": 28483
+    },
+    {
+      "path": "/conteudo/como-funciona-selante-preventivo",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/conteudo/como-funciona-selante-preventivo"
+      ],
+      "robots": null,
+      "jsonld": 1,
+      "html_bytes": 35518
+    },
+    {
+      "path": "/conteudo/preparar-aplicacao-flat-free",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/conteudo/preparar-aplicacao-flat-free"
+      ],
+      "robots": null,
+      "jsonld": 1,
+      "html_bytes": 35452
+    },
+    {
+      "path": "/conteudo/consultar-dosagem-flat-free",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/conteudo/consultar-dosagem-flat-free"
+      ],
+      "robots": null,
+      "jsonld": 1,
+      "html_bytes": 36912
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br"
+      ],
+      "robots": null,
+      "jsonld": 1,
+      "html_bytes": 51945
+    },
+    {
+      "path": "/meu-veiculo",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/meu-veiculo"
+      ],
+      "robots": null,
+      "jsonld": 0,
+      "html_bytes": 37581
+    },
+    {
+      "path": "/frotas",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/frotas"
+      ],
+      "robots": null,
+      "jsonld": 0,
+      "html_bytes": 45448
+    },
+    {
+      "path": "/parceiros",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/parceiros"
+      ],
+      "robots": null,
+      "jsonld": 0,
+      "html_bytes": 38639
+    },
+    {
+      "path": "/calculadora",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/calculadora"
+      ],
+      "robots": null,
+      "jsonld": 0,
+      "html_bytes": 33251
+    },
+    {
+      "path": "/conteudo",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/conteudo"
+      ],
+      "robots": null,
+      "jsonld": 0,
+      "html_bytes": 32086
+    },
+    {
+      "path": "/conteudo/acompanhar-pneus-e-ocorrencias",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/conteudo/acompanhar-pneus-e-ocorrencias"
+      ],
+      "robots": null,
+      "jsonld": 0,
+      "html_bytes": 33822
+    },
+    {
+      "path": "/privacidade",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/privacidade"
+      ],
+      "robots": null,
+      "jsonld": 0,
+      "html_bytes": 29129
+    },
+    {
+      "path": "/termos",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/termos"
+      ],
+      "robots": null,
+      "jsonld": 0,
+      "html_bytes": 28556
+    },
+    {
+      "path": "/solicitar",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br/solicitar"
+      ],
+      "robots": "noindex, follow",
+      "jsonld": 0,
+      "html_bytes": 19101
+    },
+    {
+      "path": "/app",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br"
+      ],
+      "robots": "noindex, nofollow",
+      "jsonld": 0,
+      "html_bytes": 25363
+    },
+    {
+      "path": "/app/veiculos",
+      "status": 200,
+      "h1": 1,
+      "canonical": [
+        "https://flatfreebrasil.com.br"
+      ],
+      "robots": "noindex, nofollow",
+      "jsonld": 0,
+      "html_bytes": 19739
+    }
+  ],
+  "internal_destinations_checked": 26,
+  "failures": [],
+  "optimized_hero_640_q65": {
+    "bytes": 24872,
+    "type": "image/avif"
+  }
+}
