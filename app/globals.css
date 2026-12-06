@@ -939,3 +939,33 @@ a {
 .definition-cards > div { padding:1rem; border:1px solid var(--border-color); border-radius:10px; }
 .definition-cards dt { font-weight:700; margin-bottom:.5rem; }
 .definition-cards dd { color:var(--text-secondary); }
+
+/* Lote 5: componentes compartilhados e navegação acessível. */
+:root { --text-muted:#586b82; }
+[data-theme="dark"] { --text-muted:#a2b1c5; }
+:focus-visible { outline:3px solid #447da9; outline-offset:3px; }
+html { scroll-padding-top:110px; }
+.btn { line-height:1.4; justify-content:center; min-height:44px; }
+.btn-primary { background:#b94100; }
+.btn-primary:hover { background:#963500; }
+.btn-outline { border-color:#b94100; color:#b94100; }
+[data-theme="dark"] .btn-outline { border-color:#ff9c5e; color:#ff9c5e; }
+.home-product-hero .btn-outline { color:#fff; border-color:#cbd5e1; }
+.home-nav-secondary { border-color:#b6df62; color:#b6df62; }
+.btn:disabled { opacity:.6; cursor:not-allowed; }
+.brand-wordmark { font-size:1.65rem; line-height:1.2; letter-spacing:-.05em; font-family:Montserrat,sans-serif; font-weight:900; white-space:nowrap; }
+.brand-wordmark span { color:#ff8a3d; }
+.brand-subtitle { font-size:.55rem; font-weight:600; letter-spacing:.13em; color:#cbd5e1; margin-top:.3rem; }
+.home-nav-inner { min-height:86px; }
+.home-nav-theme,.home-nav-toggle { min-height:44px; min-width:44px; }
+.home-nav-menu a[aria-current="page"] { color:#d5f69a; text-decoration:underline; text-underline-offset:6px; }
+.home-nav-menu .nav-mobile-only { display:none; }
+.skip-link { position:fixed; top:-100px; left:1rem; z-index:1000; background:var(--bg-surface); color:var(--text-primary); padding:1rem; border-radius:8px; }
+.skip-link:focus { top:1rem; }
+.public-footer-grid { grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)); }
+.public-footer-grid a { overflow-wrap:anywhere; }
+.public-footer-grid a:focus-visible { outline-color:#b6df62; }
+@media(max-width:1100px) { .home-nav-menu .nav-mobile-only { display:block; } .home-nav-menu { max-height:calc(100dvh - 110px); overflow-y:auto; } }
+@media(max-width:900px) { .public-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .public-footer-grid { grid-template-columns:minmax(0,1fr); } .brand-wordmark { font-size:1.25rem; } .home-nav-inner { min-height:76px; gap:.25rem; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; animation:none!important; } }

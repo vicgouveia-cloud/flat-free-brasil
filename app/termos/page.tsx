@@ -13,7 +13,7 @@ export default function TermosPage() {
   return (
     <>
       <HomeNav />
-      <main className="section">
+      <main id="conteudo-principal" tabIndex={-1} className="section">
         <div className="container" style={{ maxWidth: '820px' }}>
           <span className="section-tag">Termos de uso</span>
           <h1 className="section-title" style={{ marginTop: '.75rem' }}>Termos de Uso</h1>

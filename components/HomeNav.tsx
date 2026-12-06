@@ -1,7 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 
 export default function HomeNav() {
@@ -47,21 +46,21 @@ export default function HomeNav() {
         transition: 'all 0.3s',
       }}
     >
-      <div className="container home-nav-inner">
-        <Link href="/" className="home-nav-brand">
-          <Image src="/images/flat-free-logo.png" alt="Flat Free — início" width={398} height={309} className="home-nav-logo" priority sizes="100px" />
+      <div className="container home-nav-inner" onKeyDown={e => { if (e.key === 'Escape') setMenuOpen(false) }}>
+        <Link href="/" className="home-nav-brand" aria-label="Flat Free Brasil — início">
+          <span className="brand-wordmark" aria-hidden="true">FLAT <span>FREE</span></span>
+          <span className="brand-subtitle" aria-hidden="true">PROTEÇÃO PARA PNEUS</span>
         </Link>
-
-        <nav className={`home-nav-menu${menuOpen ? ' is-open' : ''}`}>
-          <Link href="/#produto" onClick={() => setMenuOpen(false)}>Produto</Link>
-          <Link href="/meu-veiculo" onClick={() => setMenuOpen(false)}>Meu veículo</Link>
-          <Link href="/frotas" onClick={() => setMenuOpen(false)}>Para frotas</Link>
-          <Link href="/conteudo" onClick={() => setMenuOpen(false)}>Conteúdo</Link>
-          <Link href="/parceiros" onClick={() => setMenuOpen(false)}>Parceiros</Link>
+        <nav id="public-navigation" aria-label="Navegação principal" className={`home-nav-menu${menuOpen ? ' is-open' : ''}`}>
+          {[
+            ['/produto', 'Produto'], ['/meu-veiculo', 'Meu veículo'], ['/frotas', 'Para frotas'],
+            ['/conteudo', 'Guias'], ['/parceiros', 'Revenda e aplicação'],
+          ].map(([href,label]) => <Link key={href} href={href} aria-current={pathname === href || pathname.startsWith(href + '/') ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{label}</Link>)}
+          <Link href="/calculadora" className="nav-mobile-only" onClick={() => setMenuOpen(false)}>Calculadora</Link>
         </nav>
 
         <div className="home-nav-actions">
-          <button onClick={toggleTheme} className="home-nav-theme" aria-label="Alternar tema">
+          <button onClick={toggleTheme} className="home-nav-theme" aria-label="Alternar tema" aria-pressed={theme === 'dark'}>
             <i className={theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon'} />
           </button>
           <Link href="/calculadora" className="btn btn-outline home-nav-secondary">
@@ -70,7 +69,7 @@ export default function HomeNav() {
           <Link href={contactHref} onClick={() => setMenuOpen(false)} className="btn btn-primary btn-sm">
             Quero Flat Free
           </Link>
-          <button className="home-nav-toggle" onClick={() => setMenuOpen(open => !open)} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen}>
+          <button className="home-nav-toggle" onClick={() => setMenuOpen(open => !open)} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="public-navigation">
             <i className={menuOpen ? 'fas fa-xmark' : 'fas fa-bars'} />
           </button>
         </div>

@@ -149,7 +149,7 @@ export default function CalculadoraPage() {
     <>
       <HomeNav />
 
-      <main style={{ minHeight: '100vh', background: 'var(--bg-primary)', padding: '3rem 0' }}>
+      <main id="conteudo-principal" tabIndex={-1} style={{ minHeight: '100vh', background: 'var(--bg-primary)', padding: '3rem 0' }}>
         <div className="container" style={{ maxWidth: '840px' }}>
           <div style={{ marginBottom: '2rem' }}>
             <span className="section-tag">Calcule a aplicação</span>

@@ -72,6 +72,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <a href="#conteudo-principal" className="skip-link">Pular para o conteúdo</a>
         {children}
         <Analytics />
       </body>

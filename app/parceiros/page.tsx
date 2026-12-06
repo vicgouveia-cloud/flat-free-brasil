@@ -43,7 +43,7 @@ export default function ParceirosPage() {
   return (
     <>
       <HomeNav />
-      <main>
+      <main id="conteudo-principal" tabIndex={-1}>
         <section className="home-product-hero" aria-labelledby="partners-hero-title">
           <div className="container home-product-hero-grid">
             <div className="home-product-hero-copy">

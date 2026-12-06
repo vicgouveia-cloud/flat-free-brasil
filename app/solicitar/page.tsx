@@ -384,7 +384,7 @@ export default function SolicitarPage() {
   return (
     <>
       <HomeNav />
-      <main style={{ minHeight: '100vh', background: 'var(--bg-primary)', padding: '3rem 0' }}>
+      <main id="conteudo-principal" tabIndex={-1} style={{ minHeight: '100vh', background: 'var(--bg-primary)', padding: '3rem 0' }}>
         <div className="container" style={{ maxWidth: '800px' }}>
           <div style={{ marginBottom: '2rem' }}>
             <span className="section-tag">Atendimento Flat Free</span>

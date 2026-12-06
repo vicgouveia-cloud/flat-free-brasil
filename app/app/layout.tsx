@@ -15,7 +15,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <DemoBanner />
       <div className="app-layout">
         <AppNav />
-        <main className="app-main">{children}</main>
+        <main id="conteudo-principal" tabIndex={-1} className="app-main">{children}</main>
       </div>
     </>
   )

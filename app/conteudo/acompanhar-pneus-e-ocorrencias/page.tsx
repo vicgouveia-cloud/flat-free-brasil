@@ -6,7 +6,7 @@ export default function AcompanharPneusEOcorrenciasPage() {
   return (
     <>
       <HomeNav />
-      <main>
+      <main id="conteudo-principal" tabIndex={-1}>
         <article className="section">
           <div className="container" style={{ maxWidth: '820px' }}>
             <span className="section-tag">Operação &amp; prevenção</span>

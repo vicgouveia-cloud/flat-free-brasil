@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <>
       <HomeNav />
-      <main className="section">
+      <main id="conteudo-principal" tabIndex={-1} className="section">
         <div className="container" style={{ maxWidth: '720px', textAlign: 'center' }}>
           <span className="section-tag">404</span>
           <h1 className="section-title" style={{ marginTop: '.75rem' }}>Página não encontrada</h1>

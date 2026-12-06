@@ -39,7 +39,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <HomeNav />
-      <main>
+      <main id="conteudo-principal" tabIndex={-1}>
         {/* HERO */}
         <section id="inicio" className="home-product-hero" aria-labelledby="home-hero-title">
           <div className="container home-product-hero-grid">
