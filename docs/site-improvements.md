@@ -31,3 +31,5 @@ A tentativa de obter o baseline pela API pública do PageSpeed Insights retornou
 - Imagem principal testada a 640 px: 76.814 bytes (WebP q75 publicado antes) para 24.872 bytes (AVIF q65 local), redução de cerca de 68% nessa amostra. Formatos e qualidade diferentes; não é uma medida de tempo de carregamento.
 - Fontes de ícones: 258.144 bytes na distribuição original para 5.384 bytes no subconjunto local. Fontes de texto variáveis locais: 111.360 bytes no total.
 - Nenhum e-mail real foi enviado durante estas verificações.
+
+- A suíte de e-mail continha uma comparação byte a byte com o formulário e a API de um commit anterior à troca para Formspree. A comparação foi removida; as verificações de segurança privadas foram preservadas. A nova suíte test:contact verifica a API pública com provedor simulado: campos obrigatórios, honeypot, destino permitido, nome único com itens calculados e falha do provedor. Nenhuma chamada de teste envia mensagem real.
