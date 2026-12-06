@@ -1,0 +1,28 @@
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.toolbar > div { flex: 1 1 260px; }
+.toolbar button { flex-shrink: 0; }
+.hint { font-size: .85rem; color: var(--text-secondary); }
+.help { font-size: .875rem; color: var(--text-secondary); }
+.help summary { cursor: pointer; font-weight: 600; }
+.help p { margin-top: .5rem; }
+.lineFields { display: grid; grid-template-columns: minmax(0, 1fr) 170px 44px; align-items: end; gap: .75rem; }
+.lineFields > div { min-width: 0; }
+.removeButton { min-width: 44px; min-height: 44px; margin-bottom: 2px; }
+.removeButton:focus-visible, .help summary:focus-visible { outline: 2px solid var(--color-safety-orange); outline-offset: 3px; }
+.results { display: grid; gap: 1rem; margin-bottom: 1.25rem; }
+.resultCard { padding: 1rem; border: 1px solid var(--border-color); border-radius: 8px; min-width: 0; }
+.resultHeading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: 1rem; }
+.resultHeading h3 { font-size: 1rem; overflow-wrap: anywhere; }
+.resultDetails { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.resultDetails dt { font-size: .8rem; color: var(--text-secondary); }
+.resultDetails dd { font-weight: 700; overflow-wrap: anywhere; }
+.totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: center; }
+@media (max-width: 600px) {
+  .toolbar { align-items: stretch; }
+  .toolbar button { width: 100%; justify-content: center; }
+  .lineFields { grid-template-columns: minmax(0, 1fr) 44px; }
+  .measureField { grid-column: 1 / -1; }
+  .resultDetails { grid-template-columns: 1fr; }
+  .resultDetails > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+  .totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import HomeNav from '@/components/HomeNav'
 import PublicFooter from '@/components/PublicFooter'
+import styles from './page.module.css'
 import {
   DOSAGE_CATALOG,
   resolveDosageForApplication,
@@ -179,17 +180,10 @@ export default function CalculadoraPage() {
 
           {/* Card: Pneus a tratar */}
           <div className="card" style={{ marginBottom: '1.5rem' }}>
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: '1.25rem',
-              }}
-            >
+            <div className={styles.toolbar}>
               <div>
-                <h3 style={{ fontWeight: 700 }}>Pneus a tratar</h3>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                <h2 style={{ fontSize: '1.1rem', fontWeight: 700 }}>Pneus a tratar</h2>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                   Selecione da lista ou digite a medida do pneu (ex.: 295/80 R22,5 ou 385/80 R22,5)
                 </span>
               </div>
@@ -199,38 +193,11 @@ export default function CalculadoraPage() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: '1fr 120px 40px',
-                  gap: '0.75rem',
-                  paddingBottom: '0.5rem',
-                  borderBottom: '1px solid var(--border-color)',
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: '0.8rem',
-                    fontWeight: 700,
-                    color: 'var(--text-muted)',
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  Medida do Pneu
-                </span>
-                <span
-                  style={{
-                    fontSize: '0.8rem',
-                    fontWeight: 700,
-                    color: 'var(--text-muted)',
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  Qtd. Pneus
-                </span>
-                <span />
-              </div>
-
+              <p className={styles.hint}>Exemplo inicial: 10 pneus 295/80 R22,5. Ajuste os campos para a sua aplicação.</p>
+              <details className={styles.help}>
+                <summary>Onde encontro a medida do pneu?</summary>
+                <p>Procure a marcação na lateral do pneu, por exemplo <strong>295/80 R22,5</strong>. Copie a medida completa, incluindo o aro. Se não conseguir identificar, solicite orientação ao atendimento.</p>
+              </details>
               {evaluatedLines.map(({ line, resolution, showUsageSelector }) => (
                 <div
                   key={line.id}
@@ -241,16 +208,11 @@ export default function CalculadoraPage() {
                     borderRadius: '8px',
                   }}
                 >
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: '1fr 120px 40px',
-                      gap: '0.75rem',
-                      alignItems: 'center',
-                    }}
-                  >
-                    <div>
+                  <div className={styles.lineFields}>
+                    <div className={styles.measureField}>
+                      <label className="form-label" htmlFor={`medida-${line.id}`}>Medida do pneu</label>
                       <input
+                        id={`medida-${line.id}`}
                         type="text"
                         list="catalog-measures"
                         className="form-control"
@@ -259,30 +221,36 @@ export default function CalculadoraPage() {
                         placeholder="Digite ou escolha a medida (ex: 295/80 R22,5)"
                       />
                     </div>
-                    <input
-                      type="number"
-                      min={1}
-                      max={500}
-                      className="form-control"
-                      value={line.quantidade}
-                      onChange={e =>
-                        updateLine(line.id, 'quantidade', Math.max(1, parseInt(e.target.value) || 1))
-                      }
-                    />
+                    <div className={styles.quantityField}>
+                      <label className="form-label" htmlFor={`quantidade-${line.id}`}>Quantidade de pneus</label>
+                      <input
+                        id={`quantidade-${line.id}`}
+                        type="number"
+                        min={1}
+                        max={500}
+                        className="form-control"
+                        value={line.quantidade}
+                        onChange={e =>
+                          updateLine(line.id, 'quantidade', Math.min(500, Math.max(1, parseInt(e.target.value) || 1)))
+                        }
+                      />
+                    </div>
                     <button
+                      className={styles.removeButton}
+                      aria-label={`Remover medida ${line.medida || 'sem preenchimento'}`}
                       onClick={() => removeLine(line.id)}
                       disabled={lines.length === 1}
                       style={{
                         background: 'none',
                         border: 'none',
                         cursor: lines.length > 1 ? 'pointer' : 'not-allowed',
-                        color: lines.length > 1 ? '#ef4444' : 'var(--text-muted)',
+                        color: lines.length > 1 ? '#ef4444' : 'var(--text-secondary)',
                         padding: '0.5rem',
                         textAlign: 'center',
                       }}
                       title="Remover linha"
                     >
-                      <i className="fas fa-trash" />
+                      <i className="fas fa-trash" aria-hidden="true" />
                     </button>
                   </div>
 
@@ -308,7 +276,8 @@ export default function CalculadoraPage() {
                           flexWrap: 'wrap',
                         }}
                       >
-                        <span
+                        <label
+                          htmlFor={`uso-${line.id}`}
                           style={{
                             fontSize: '0.825rem',
                             fontWeight: 600,
@@ -320,13 +289,14 @@ export default function CalculadoraPage() {
                             style={{ color: 'var(--color-safety-orange)' }}
                           />{' '}
                           Classe de uso do veículo:
-                        </span>
+                        </label>
                         <select
+                          id={`uso-${line.id}`}
                           className="form-control"
                           style={{
-                            width: 'auto',
-                            flex: 1,
-                            minWidth: '240px',
+                            width: '100%',
+                            flexBasis: '100%',
+                            minWidth: 0,
                             padding: '0.35rem 0.6rem',
                             fontSize: '0.85rem',
                           }}
@@ -350,53 +320,24 @@ export default function CalculadoraPage() {
 
           {/* Card: Resultados por linha */}
           <div className="card" style={{ marginBottom: '1.5rem' }}>
-            <h3 style={{ fontWeight: 700, marginBottom: '1.25rem' }}>Resultado da Aplicação</h3>
-            <table className="table" style={{ marginBottom: '1.25rem' }}>
-              <thead>
-                <tr>
-                  <th>Medida</th>
-                  <th>Qtd. Pneus</th>
-                  <th>Origem da Dose</th>
-                  <th>Dose por Pneu</th>
-                  <th>Total da Linha</th>
-                </tr>
-              </thead>
-              <tbody>
-                {evaluatedLines.map(
-                  ({ line, resolution, appliedDose, lineTotalDoses }, i) => (
-                    <tr key={i}>
-                      <td style={{ fontWeight: 600 }}>{line.medida || '—'}</td>
-                      <td>{line.quantidade}</td>
-                      <td>
-                        {resolution.status === 'resolved' ? (
-                          resolution.source === 'table' ? (
-                            <span className="badge badge-blue">Dose de referência</span>
-                          ) : (
-                            <span className="badge badge-orange">Dose estimada</span>
-                          )
-                        ) : (
-                          <span className="badge badge-gray">Consultar dosagem</span>
-                        )}
-                      </td>
-                      <td>
-                        {resolution.status === 'resolved' && appliedDose !== null ? (
-                          <span style={{ fontWeight: 600 }}>{formatDoses(appliedDose)}</span>
-                        ) : (
-                          <span style={{ color: 'var(--text-muted)' }}>—</span>
-                        )}
-                      </td>
-                      <td style={{ fontWeight: 700 }}>
-                        {resolution.status === 'resolved' && appliedDose !== null ? (
-                          formatDoses(lineTotalDoses)
-                        ) : (
-                          <span style={{ color: 'var(--text-muted)' }}>—</span>
-                        )}
-                      </td>
-                    </tr>
-                  )
-                )}
-              </tbody>
-            </table>
+            <h2 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '1.25rem' }}>Resultado da aplicação</h2>
+            <div className={styles.results}>
+              {evaluatedLines.map(({ line, resolution, appliedDose, lineTotalDoses }) => (
+                <article key={line.id} className={styles.resultCard}>
+                  <div className={styles.resultHeading}>
+                    <h3>{line.medida || 'Medida não informada'}</h3>
+                    <span className={`badge ${resolution.status !== 'resolved' ? 'badge-gray' : resolution.source === 'table' ? 'badge-blue' : 'badge-orange'}`}>
+                      {resolution.status !== 'resolved' ? 'Consultar dosagem' : resolution.source === 'table' ? 'Dose de referência' : 'Dose estimada'}
+                    </span>
+                  </div>
+                  <dl className={styles.resultDetails}>
+                    <div><dt>Quantidade</dt><dd>{line.quantidade} {line.quantidade === 1 ? 'pneu' : 'pneus'}</dd></div>
+                    <div><dt>Dose por pneu</dt><dd>{appliedDose !== null ? formatDoses(appliedDose) : 'A confirmar'}</dd></div>
+                    <div><dt>Total desta medida</dt><dd>{appliedDose !== null ? formatDoses(lineTotalDoses) : 'Não somado'}</dd></div>
+                  </dl>
+                </article>
+              ))}
+            </div>
 
             {/* Aviso de total parcial se houver itens não resolvidos */}
             {hasUnresolved && (
@@ -437,13 +378,7 @@ export default function CalculadoraPage() {
                   </span>
                 </div>
 
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(4, 1fr)',
-                    gap: '1rem',
-                  }}
-                >
+                <div className={styles.totals}>
                   <div style={{ textAlign: 'center' }}>
                     <div
                       style={{
@@ -455,7 +390,7 @@ export default function CalculadoraPage() {
                     >
                       {formatDoses(totalDoses)}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                       Total de doses
                     </div>
                   </div>
@@ -470,7 +405,7 @@ export default function CalculadoraPage() {
                     >
                       {ozToLiters(totalDoses).toFixed(1).replace('.', ',')} L
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                       Volume equivalente
                     </div>
                   </div>
@@ -485,8 +420,8 @@ export default function CalculadoraPage() {
                     >
                       ≈ {ozToBucketsFractional(totalDoses).toFixed(2).replace('.', ',')}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                      Baldes (exato)
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                      Equivalente em baldes
                     </div>
                   </div>
                   <div
@@ -507,7 +442,7 @@ export default function CalculadoraPage() {
                     >
                       {ozToBucketsCeil(totalDoses)}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                       Baldes para pedir
                     </div>
                   </div>
@@ -515,13 +450,13 @@ export default function CalculadoraPage() {
                 <p
                   style={{
                     fontSize: '0.72rem',
-                    color: 'var(--text-muted)',
+                    color: 'var(--text-secondary)',
                     marginTop: '0.75rem',
                     textAlign: 'center',
                   }}
                 >
                   1 dose corresponde a 1 onça fluida do produto (≈ 29,6 mL). Balde industrial: 5 galões US
-                  (640 doses ≈ 18,9 litros). Baldes para pedido comercial são arredondados para cima (Math.ceil).
+                  (640 doses ≈ 18,9 litros). A quantidade de baldes para pedir é arredondada para cima, para cobrir o volume calculado.
                 </p>
               </div>
             )}
@@ -542,7 +477,6 @@ export default function CalculadoraPage() {
                 fontWeight: 700,
                 fontSize: '0.925rem',
                 color: 'var(--text-secondary)',
-                outline: 'none',
               }}
             >
               <i
@@ -559,7 +493,7 @@ export default function CalculadoraPage() {
                 borderTop: '1px solid var(--border-color)',
               }}
             >
-              <p style={{ fontSize: '0.825rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
+              <p style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
                 A fórmula documental original da <em>ASI Chemical Inc.</em> exige a medição física real em
                 polegadas da altura total montada e da largura da banda de rodagem (área de contato com o solo).
                 Nunca utilize dimensões nominais de seção neste modo.
@@ -568,13 +502,13 @@ export default function CalculadoraPage() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
                   gap: '0.75rem',
                   marginBottom: '1rem',
                 }}
               >
                 <div>
-                  <label className="form-label" style={{ fontSize: '0.78rem' }}>
+                  <label htmlFor="tech-height" className="form-label" style={{ fontSize: '0.78rem' }}>
                     Altura física real (pol):
                   </label>
                   <input
@@ -583,13 +517,14 @@ export default function CalculadoraPage() {
                     min="10"
                     max="80"
                     className="form-control"
+                    id="tech-height"
                     value={techHeight || ''}
                     onChange={e => setTechHeight(Number(e.target.value) || 0)}
                     placeholder="Informe a medida real"
                   />
                 </div>
                 <div>
-                  <label className="form-label" style={{ fontSize: '0.78rem' }}>
+                  <label htmlFor="tech-tread" className="form-label" style={{ fontSize: '0.78rem' }}>
                     Largura real da banda (pol):
                   </label>
                   <input
@@ -598,17 +533,19 @@ export default function CalculadoraPage() {
                     min="2"
                     max="40"
                     className="form-control"
+                    id="tech-tread"
                     value={techTread || ''}
                     onChange={e => setTechTread(Number(e.target.value) || 0)}
                     placeholder="Informe a medida real"
                   />
                 </div>
                 <div>
-                  <label className="form-label" style={{ fontSize: '0.78rem' }}>
+                  <label htmlFor="tech-speed" className="form-label" style={{ fontSize: '0.78rem' }}>
                     Regime de velocidade:
                   </label>
                   <select
                     className="form-control"
+                    id="tech-speed"
                     value={techSpeed}
                     onChange={e => setTechSpeed(e.target.value as 'over_45_mph' | 'under_45_mph')}
                   >
@@ -647,12 +584,14 @@ export default function CalculadoraPage() {
                     borderRadius: '8px',
                     padding: '0.85rem 1rem',
                     display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '0.75rem',
                     justifyContent: 'space-between',
                     alignItems: 'center',
                   }}
                 >
                   <div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                       Resultado pela fórmula ASI (Divisor {techResult.divisor})
                     </div>
                     <div
@@ -666,7 +605,7 @@ export default function CalculadoraPage() {
                       {techResult.recommendedOunces.toFixed(2)} fl oz)
                     </div>
                   </div>
-                  <div style={{ textAlign: 'right', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                  <div style={{ textAlign: 'right', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                     ≈ {ozToLiters(techResult.recommendedOunces).toFixed(2).replace('.', ',')} L por pneu
                   </div>
                 </div>
@@ -676,7 +615,7 @@ export default function CalculadoraPage() {
                     background: 'var(--bg-surface-elevated)',
                     borderRadius: '8px',
                     padding: '0.85rem 1rem',
-                    color: 'var(--text-muted)',
+                    color: 'var(--text-secondary)',
                     fontSize: '0.825rem',
                   }}
                 >
@@ -703,7 +642,7 @@ export default function CalculadoraPage() {
                 Os itens calculados serão levados para o atendimento. Escolha o perfil para seguir pelo caminho correto.
               </p>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '.75rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: '.75rem' }}>
               <Link href={`/solicitar?perfil=particular&interesse=onde-aplicar&calc=${calcParams}`} className="btn btn-primary" style={{ justifyContent: 'center' }}>
                 Meu veículo
               </Link>
