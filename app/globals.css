@@ -985,3 +985,8 @@ html { scroll-padding-top:110px; }
  .app-main { padding:1rem; width:100%; }
  .demo-banner { font-size:.72rem; letter-spacing:0; }
 }
+
+.guide-card h3 { font-size:1.25rem; line-height:1.4; margin:.75rem 0; }
+.guide-card h3 a:hover { text-decoration:underline; }
+.guide-card p { color:var(--text-secondary); margin-bottom:1.25rem; line-height:1.7; }
+.editorial-note { font-size:.85rem; color:var(--text-secondary); margin:1rem 0; }

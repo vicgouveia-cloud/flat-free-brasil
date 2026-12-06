@@ -9,6 +9,7 @@ export default function AcompanharPneusEOcorrenciasPage() {
       <main id="conteudo-principal" tabIndex={-1}>
         <article className="section">
           <div className="container" style={{ maxWidth: '820px' }}>
+            <nav className="breadcrumbs" aria-label="Caminho da página"><Link href="/">Início</Link><span>/</span><Link href="/conteudo">Guias</Link></nav>
             <span className="section-tag">Operação &amp; prevenção</span>
             <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', lineHeight: 1.12, margin: '1rem 0' }}>
               Por que acompanhar pneus e ocorrências na operação
@@ -45,6 +46,7 @@ export default function AcompanharPneusEOcorrenciasPage() {
               </p>
             </div>
 
+            <section className="callout reading-content"><h2>Exemplo ilustrativo de registro</h2><p>Os dados abaixo são fictícios e não representam um resultado do Flat Free.</p><dl className="definition-cards"><div><dt>Condição inicial — pneu PN-EXEMPLO</dt><dd>1º de novembro: 100.000 km no veículo, sulco de 12,0 mm, pressão registrada conforme a especificação da operação.</dd></div><div><dt>Segunda leitura</dt><dd>15 de novembro: 104.000 km no mesmo veículo, sulco de 11,6 mm. Percurso observado: 4.000 km; desgaste observado: 0,4 mm.</dd></div></dl><p>Registre também posição, instrumento, responsável, condições de uso e ocorrências entre as leituras. Mudança de veículo, recapagem ou inconsistência de medição exige contextualizar o intervalo.</p><h2>O que comparar em um piloto</h2><p>Defina previamente período, tipo de pneu e operação. Registre tratados e controles em condições comparáveis e documente diferenças de carga, percurso e manutenção. Uma diferença isolada não demonstra, por si só, efeito do produto.</p><p><Link href="/produto/referencias">Entenda também os critérios de dosagem →</Link></p><p className="editorial-note">Conteúdo editorial Flat Free Brasil · Atualizado em 6 de dezembro de 2026.</p></section>
             <div className="home-tech-journey-cta">
               <div className="home-tech-cta-copy">
                 <h4>Tem uma frota?</h4>

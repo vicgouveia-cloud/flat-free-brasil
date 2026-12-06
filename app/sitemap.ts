@@ -1,9 +1,11 @@
 import type { MetadataRoute } from 'next'
+import { guides } from '@/lib/guides'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://flatfreebrasil.com.br'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    ...['/produto', '/produto/referencias', '/sobre', ...guides.map(g => `/conteudo/${g.slug}`)].map(path => ({ url: `${siteUrl}${path}`, changeFrequency: 'monthly' as const, priority: .8 })),
     {
       url: siteUrl,
       changeFrequency: 'weekly',

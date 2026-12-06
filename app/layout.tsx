@@ -7,7 +7,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://flatfreebrasil.com.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Flat Free Brasil | Proteção para Pneus',
+    default: 'Flat Free Brasil | Selante preventivo para pneus',
     template: '%s | Flat Free Brasil',
   },
   description: 'Flat Free é aplicado no interior dos pneus para proteção contra perfurações compatíveis, preservação da pressão e melhor aproveitamento dos pneus em veículos e frotas.',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     url: '/',
     siteName: 'Flat Free Brasil',
-    title: 'Flat Free Brasil | Proteção para Pneus',
+    title: 'Flat Free Brasil | Selante preventivo para pneus',
     description: 'Flat Free é aplicado no interior dos pneus para proteção contra perfurações compatíveis, preservação da pressão e melhor aproveitamento dos pneus.',
     images: [
       {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Flat Free Brasil | Proteção para Pneus',
+    title: 'Flat Free Brasil | Selante preventivo para pneus',
     description: 'Proteção contra perfurações compatíveis, preservação da pressão e melhor aproveitamento dos pneus.',
     images: ['/images/flat-free-product-hero.png'],
   },
