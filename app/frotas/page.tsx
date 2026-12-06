@@ -177,6 +177,7 @@ export default function FrotasPage() {
           </div>
         </section>
 
+        <section className="section"><div className="container reading-content"><h2>Planeje o piloto antes da aplicação</h2><p>Combine quantidade e perfil dos pneus, condições comparáveis, período de acompanhamento e frequência das leituras. Registre sulco, pressão, quilometragem e ocorrências desde a condição inicial. Equipamento, fornecimento e acesso à gestão devem ser combinados no atendimento.</p><p><Link href="/produto">Consulte indicação e cuidados do produto →</Link></p></div></section>
       </main>
       <PublicFooter />
     </>

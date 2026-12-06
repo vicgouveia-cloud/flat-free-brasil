@@ -110,13 +110,13 @@ export default function HomePage() {
                 },
                 {
                   icon: 'fa-hourglass-half',
-                  title: 'Não seca no pneu',
-                  desc: 'Permanece em condição líquida no interior do pneu, disponível durante o ciclo de uso.',
+                  title: 'Dose conforme o pneu',
+                  desc: 'Consulte a medida completa e a dose de referência antes de solicitar o produto.',
                 },
                 {
                   icon: 'fa-fire-flame-curved',
-                  title: 'Não inflamável',
-                  desc: 'A formulação é não inflamável e foi desenvolvida para uso preventivo dentro do pneu.',
+                  title: 'Orientação para aplicar',
+                  desc: 'Confirme o procedimento, o equipamento e a documentação vigente com o atendimento.',
                 },
                 {
                   icon: 'fa-temperature-half',

@@ -130,6 +130,7 @@ export default function ParceirosPage() {
             </div>
           </div>
         </section>
+        <section className="section"><div className="container reading-content"><h2>O que confirmar para começar</h2><p>Informe estabelecimento, cidade, serviços e se pretende aplicar, revender ou ambos. Solicite orientação sobre equipamento de aplicação, procedimento, documentação e disponibilidade de fornecimento. Treinamento, suporte, quantidades e condições comerciais são confirmados pela equipe.</p><p><Link href="/produto">Consulte indicação e cuidados do produto →</Link></p></div></section>
       </main>
       <PublicFooter />
     </>
