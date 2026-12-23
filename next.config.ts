@@ -1,5 +1,13 @@
 import type { NextConfig } from 'next'
 
+// Only public entry points move off the original production alias.
+// Keep existing app/mail sessions, API clients, assets and preview deployments intact.
+const publicLegacyPaths = [
+  '/', '/produto/:path*', '/sobre', '/meu-veiculo', '/frotas', '/parceiros',
+  '/calculadora', '/conteudo/:path*', '/privacidade', '/termos', '/solicitar',
+  '/sitemap.xml',
+]
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   images: { formats: ['image/avif', 'image/webp'], qualities: [65, 75] },
@@ -17,6 +25,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...publicLegacyPaths.map(source => ({
+        source,
+        has: [{ type: 'host' as const, value: 'flat-free-brasil\\.vercel\\.app' }],
+        destination: `https://flatfreebrasil.com.br${source}`,
+        permanent: true,
+      })),
       {
         source: '/:path((?!mail(?:/|$)).+)/',
         destination: '/:path',
