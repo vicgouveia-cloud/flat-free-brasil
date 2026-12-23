@@ -3,8 +3,8 @@ import type { NextConfig } from 'next'
 // Only public entry points move off the original production alias.
 // Keep existing app/mail sessions, API clients, assets and preview deployments intact.
 const publicLegacyPaths = [
-  '/', '/produto/:path*', '/sobre', '/meu-veiculo', '/frotas', '/parceiros',
-  '/calculadora', '/conteudo/:path*', '/privacidade', '/termos', '/solicitar',
+  '/', '/produto', '/produto/:path+', '/sobre', '/meu-veiculo', '/frotas', '/parceiros',
+  '/calculadora', '/conteudo', '/conteudo/:path+', '/privacidade', '/termos', '/solicitar',
   '/sitemap.xml',
 ]
 
