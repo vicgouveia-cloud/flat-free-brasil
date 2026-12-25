@@ -48,9 +48,9 @@ export default function MeuVeiculoPage() {
           <div className="container home-product-hero-grid">
             <div className="home-product-hero-copy">
               <span className="home-product-hero-eyebrow">Flat Free para seu veículo</span>
-              <h1 id="vehicle-hero-title">Proteção que começa <span>dentro do pneu.</span></h1>
+              <h1 id="vehicle-hero-title">Selante para pneus de carro, <span>com proteção por dentro.</span></h1>
               <p className="home-product-hero-description">
-                Flat Free é aplicado no interior dos pneus para proteger contra perfurações compatíveis, ajudar a preservar a pressão e contribuir para melhor aproveitamento dos pneus no uso diário.
+                Flat Free atua dentro do pneu para vedar perfurações compatíveis na banda de rodagem e ajudar a preservar a pressão. Consulte a indicação e a dosagem para seu veículo antes da aplicação.
               </p>
               <div className="home-product-hero-actions">
                 <Link href="/solicitar?perfil=particular&interesse=onde-aplicar" className="btn btn-primary btn-lg">

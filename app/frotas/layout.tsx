@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Flat Free para Frotas',
-  description: 'Conheça Flat Free para transportadoras, empresas de ônibus e operações com frotas. Solicite produto, teste piloto ou acesso à gestão de pneus.',
+  title: 'Selante para pneus de caminhão e frotas',
+  description: 'Conheça Flat Free para caminhões, ônibus e frotas: consulte dosagem, solicite um teste piloto e acompanhe os resultados com a gestão de pneus.',
   alternates: {
     canonical: '/frotas',
   },
   openGraph: {
     type: 'website',
     url: '/frotas',
-    title: 'Flat Free para Frotas',
-    description: 'Conheça Flat Free para transportadoras, empresas de ônibus e operações com frotas. Solicite produto, teste piloto ou acesso à gestão de pneus.',
+    title: 'Selante para pneus de caminhão e frotas',
+    description: 'Conheça Flat Free para caminhões, ônibus e frotas: consulte dosagem, solicite um teste piloto e acompanhe os resultados com a gestão de pneus.',
     images: [
       {
         url: '/images/flat-free-product-hero.png',
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Flat Free para Frotas',
-    description: 'Conheça Flat Free para transportadoras, empresas de ônibus e operações com frotas. Solicite produto, teste piloto ou acesso à gestão de pneus.',
+    title: 'Selante para pneus de caminhão e frotas',
+    description: 'Conheça Flat Free para caminhões, ônibus e frotas: consulte dosagem, solicite um teste piloto e acompanhe os resultados com a gestão de pneus.',
     images: ['/images/flat-free-product-hero.png'],
   },
 }
