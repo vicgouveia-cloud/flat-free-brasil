@@ -59,9 +59,9 @@ export default function FrotasPage() {
           <div className="container home-product-hero-grid">
             <div className="home-product-hero-copy">
               <span className="home-product-hero-eyebrow">Flat Free para frotas</span>
-              <h1 id="fleet-hero-title">Proteja os pneus. <span>Meça os resultados.</span></h1>
+              <h1 id="fleet-hero-title">Selante para pneus de caminhões <span>e frotas.</span></h1>
               <p className="home-product-hero-description">
-                Transportadoras, empresas de ônibus e outras operações com frota podem comprar Flat Free diretamente, começar com um teste piloto e acompanhar os resultados antes de ampliar a aplicação.
+                Transportadoras, empresas de ônibus e outras frotas podem usar Flat Free para reduzir o impacto de perfurações compatíveis na banda de rodagem. Consulte a dosagem, comece com um teste piloto e acompanhe os resultados na própria operação.
               </p>
               <div className="home-product-hero-actions">
                 <Link href="/solicitar?perfil=frota&interesse=produto" className="btn btn-primary btn-lg">

@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Flat Free para Meu Veículo',
-  description: 'Conheça Flat Free para seu veículo, consulte a dosagem e saiba como encontrar revenda ou aplicação na sua região.',
+  title: 'Selante para pneus de carro',
+  description: 'Conheça o selante preventivo Flat Free para pneus de carro, consulte a dosagem e encontre atendimento para compra e aplicação na sua região.',
   alternates: {
     canonical: '/meu-veiculo',
   },
   openGraph: {
     type: 'website',
     url: '/meu-veiculo',
-    title: 'Flat Free para Meu Veículo',
-    description: 'Conheça Flat Free para seu veículo, consulte a dosagem e saiba como encontrar revenda ou aplicação na sua região.',
+    title: 'Selante para pneus de carro',
+    description: 'Conheça o selante preventivo Flat Free para pneus de carro, consulte a dosagem e encontre atendimento para compra e aplicação na sua região.',
     images: [
       {
         url: '/images/flat-free-product-hero.png',
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Flat Free para Meu Veículo',
-    description: 'Conheça Flat Free para seu veículo, consulte a dosagem e saiba como encontrar revenda ou aplicação na sua região.',
+    title: 'Selante para pneus de carro',
+    description: 'Conheça o selante preventivo Flat Free para pneus de carro, consulte a dosagem e encontre atendimento para compra e aplicação na sua região.',
     images: ['/images/flat-free-product-hero.png'],
   },
 }
