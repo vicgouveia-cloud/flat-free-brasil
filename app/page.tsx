@@ -15,19 +15,6 @@ const structuredData = {
       name: 'Flat Free Brasil',
       inLanguage: 'pt-BR',
     },
-    {
-      '@type': 'Product',
-      '@id': `${siteUrl}/#flat-free`,
-      name: 'Flat Free',
-      brand: {
-        '@type': 'Brand',
-        name: 'Flat Free',
-      },
-      image: `${siteUrl}/images/flat-free-product-hero.png`,
-      description: 'Produto aplicado no interior dos pneus para proteção contra perfurações compatíveis, preservação da pressão e melhor aproveitamento dos pneus.',
-      category: 'Proteção para pneus',
-      url: `${siteUrl}/produto`,
-    },
     { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'Flat Free Brasil', url: siteUrl, email: 'contato@flatfreebrasil.com.br' },
   ],
 }
