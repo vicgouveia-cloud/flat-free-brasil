@@ -16,7 +16,17 @@ const questions = [
 ]
 export default function ProdutoPage() {
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://flatfreebrasil.com.br'
-  const data = { '@context': 'https://schema.org', '@type': 'Product', '@id': `${site}/#flat-free`, name: 'Flat Free', brand: { '@type': 'Brand', name: 'Flat Free' }, image: `${site}/images/flat-free-product-hero.png`, description: 'Selante preventivo aplicado no interior do pneu para atuar em perfurações compatíveis na banda de rodagem.', url: `${site}/produto` }
+  // Commercial terms are confirmed by quote; don't claim product-rich-result eligibility with invented offers or ratings.
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${site}/produto#webpage`,
+    url: `${site}/produto`,
+    name: 'Selante preventivo para pneus Flat Free',
+    description: 'Entenda como o Flat Free é aplicado, consulte indicação, cuidados e dosagem e solicite orientação para seu veículo ou frota.',
+    inLanguage: 'pt-BR',
+    isPartOf: { '@id': `${site}/#website` },
+  }
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} /><HomeNav /><main id="conteudo-principal">
     <section className="home-product-hero"><div className="container home-product-hero-grid"><div className="home-product-hero-copy"><span className="home-product-hero-eyebrow">Conheça o produto</span><h1>Flat Free: <span>selante preventivo para pneus.</span></h1><p className="home-product-hero-description">Aplicado no interior do pneu, atua em perfurações compatíveis na banda de rodagem. A escolha começa pela indicação correta e pela dose adequada à sua aplicação.</p><div className="home-product-hero-actions"><Link href="/calculadora" className="btn btn-primary">Consultar dosagem</Link><Link href="/solicitar" className="btn btn-secondary">Consultar indicação</Link></div></div><figure className="home-product-hero-visual"><Image src="/images/flat-free-product-hero.png" width={1536} height={1024} alt="Balde Flat Free com equipamento ilustrativo de aplicação" quality={65} priority sizes="(max-width:900px) 90vw, 660px" /><figcaption>Balde industrial de 5 galões US, aproximadamente 18,9 litros. Consulte disponibilidade e equipamento no atendimento.</figcaption></figure></div></section>
     <section className="section"><div className="container reading-content"><h2>Da escolha à aplicação</h2><ol className="steps-list"><li><strong>Identifique o pneu e o uso.</strong> Informe medida completa, modelo do veículo e condições da operação.</li><li><strong>Consulte a dose.</strong> A calculadora distingue referências do catálogo de estimativas e medidas que precisam de revisão.</li><li><strong>Confirme a aplicação.</strong> Combine com o atendimento a indicação, o procedimento e o equipamento adequado. A aplicação é orientada pela válvula, conforme o conjunto utilizado.</li><li><strong>Mantenha o acompanhamento.</strong> Registre aplicação e dose e continue as inspeções e a manutenção dos pneus.</li></ol>

@@ -68,3 +68,25 @@ assert(fleets.includes('href="/solicitar?perfil=frota&amp;interesse=produto"'));
 assert(fleets.includes('href="/calculadora"'));
 console.log('Organic page titles, product FAQ and conversion links: passed.');
 console.log('Canonical HTTP: '+paths.length+' sitemap URLs, form, query strings, trailing slash, www, unaltered preview/admin/mail/API routes and 404.');
+
+// Quote-only pages must not emit incomplete Product rich-result markup.
+function structuredNodes(markup) {
+  const nodes=[];
+  function visit(x) {
+    if (Array.isArray(x)) for (const item of x) visit(item);
+    else if (x && typeof x==='object') {
+      if (x['@type']) nodes.push(x);
+      for (const v of Object.values(x)) visit(v);
+    }
+  }
+  for (const match of markup.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) visit(JSON.parse(match[1]));
+  return nodes;
+}
+const homeNodes=structuredNodes((await check(official,'/')).body);
+const productNodes=structuredNodes(product);
+assert(homeNodes.some(x=>x['@type']==='WebSite'));
+assert(homeNodes.some(x=>x['@type']==='Organization'));
+assert(productNodes.some(x=>x['@type']==='WebPage' && x.url===origin+'/produto'));
+for (const x of [...homeNodes,...productNodes]) assert(![].concat(x['@type']).includes('Product'),'No incomplete Product markup on quote-only pages');
+assert(product.includes('href="/solicitar"'));
+console.log('Quote-only structured data and product inquiry links: passed.');
